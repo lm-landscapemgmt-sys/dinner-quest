@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dinner Quest"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="favicon.png"><meta name="theme-color" content="#6d28d9">
+<title>Dinner Quest – 14-Day Meal Planner</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#1b1840;--muted:#6b6f93;--blue:#2f5bea;--violet:#7b3fe4;--deep:#17123f;--chrome:linear-gradient(135deg,#0d8f68 0%,#3fe0a8 35%,#d9fff0 50%,#3fe0a8 65%,#0d8f68 100%);--silver:linear-gradient(135deg,#9aa3b8,#f4f6fb 45%,#b9c1d3 60%,#eef1f7);--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;color:var(--ink);min-height:100vh;
+background:radial-gradient(1200px 600px at 10% -10%,#dfe6ff 0%,transparent 60%),radial-gradient(900px 500px at 100% 0%,#efe2ff 0%,transparent 55%),#f6f6fc}
+header{position:relative;overflow:hidden;color:#fff;padding:calc(34px + env(safe-area-inset-top)) 18px 30px;text-align:center;background:radial-gradient(600px 220px at 20% 0%,#4f7bff88,transparent),radial-gradient(500px 240px at 90% 100%,#a855f788,transparent),linear-gradient(135deg,#141a5c,#2a1b6e 55%,#3b1580)}
+header:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--chrome)}
+header:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff55 1px,transparent 1.5px);background-size:26px 26px;opacity:.25;pointer-events:none}
+header h1{margin:0;font-family:var(--serif);font-weight:600;font-size:2.4rem;letter-spacing:.5px;background:linear-gradient(180deg,#fff,#cfd6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:8px 0 0;color:#c9cdf5;font-size:.95rem;letter-spacing:.3px}
+.eyebrow{display:inline-block;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;font-weight:700;padding:4px 12px;border-radius:99px;margin-bottom:10px;color:#0b3d2e;background:var(--chrome)}
+nav{display:flex;gap:6px;justify-content:center;padding:6px;margin:-22px auto 0;position:sticky;top:8px;z-index:5;width:max-content;max-width:94%;flex-wrap:wrap;
+background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:999px;box-shadow:0 10px 30px -10px #2a1b6e55,inset 0 0 0 1px #ffffffaa}
+nav button,.btn{border:0;border-radius:999px;padding:10px 18px;font-weight:650;font-size:.95rem;background:transparent;color:#3b3a6e;cursor:pointer;transition:.2s;font-family:inherit}
+nav button.on{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 6px 16px -6px #6d28d9aa}
+.btn{background:#fff;box-shadow:0 1px 0 #fff inset,0 4px 14px -8px #2a1b6e66,0 0 0 1px #e2e4f3}.btn:hover{transform:translateY(-1px)}
+.btn.alt{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 8px 20px -8px #6d28d9aa}
+.btn.sm{padding:7px 14px;font-size:.83rem}
+main{max-width:1040px;margin:auto;padding:22px max(16px,env(safe-area-inset-left)) calc(70px + env(safe-area-inset-bottom))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.day{position:relative;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,#dfe3ff,#efe6ff) border-box;border:1.5px solid transparent;border-radius:20px;padding:16px;cursor:pointer;transition:.25s;box-shadow:0 12px 30px -18px #2a1b6e66}
+.day:hover{transform:translateY(-4px);background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--blue),var(--violet),#3fe0a8) border-box;box-shadow:0 18px 36px -18px #6d28d988}
+.day .n{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#fff;padding:3px 10px;border-radius:99px;background:linear-gradient(135deg,var(--blue),var(--violet))}
+.day .e{font-size:2.3rem;margin:10px 0 4px;filter:drop-shadow(0 6px 8px #2a1b6e33)}
+.day h3{margin:2px 0;font-family:var(--serif);font-size:1.18rem;font-weight:600;line-height:1.25}.day small{color:var(--muted);font-size:.8rem}
+.day.empty{background:linear-gradient(#fafaff,#fafaff) padding-box,repeating-linear-gradient(45deg,#c9ccf3 0 6px,transparent 6px 12px) border-box}
+.modal{position:fixed;inset:0;background:#120e3a99;backdrop-filter:blur(6px);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.modal.show{display:flex}.sheet{background:#fff;width:100%;max-width:560px;max-height:90vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px;box-shadow:0 -10px 40px #120e3a55;border-top:4px solid transparent;border-image:none}
+.sheet h2{font-family:var(--serif);font-weight:600;margin-top:4px}
+@media(min-width:600px){.modal{align-items:center}.sheet{border-radius:26px}}
+input,select{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid #dfe2f5;font-size:1rem;margin:6px 0;background:#fbfbff;font-family:inherit;color:var(--ink)}
+input:focus,select:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px #7b3fe422}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.chip{background:#f1f2ff;border-radius:999px;padding:8px 13px;cursor:pointer;font-size:.9rem;border:1px solid #e2e4f7;color:#2b2a5e;font-family:inherit}
+.chip:hover{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;border-color:transparent}
+.ing{display:flex;gap:6px;align-items:center}.ing input{margin:3px 0}.ing select{width:150px;margin:3px 0}
+.x{background:#fdeaf0;color:#be185d;border:0;border-radius:10px;padding:8px 11px;cursor:pointer}
+.cat{background:#ffffffd9;border-radius:20px;padding:12px 16px;margin:14px 0;box-shadow:0 12px 30px -20px #2a1b6e66,0 0 0 1px #e6e8f7}
+.cat h3{margin:4px 0 6px;font-family:var(--serif);font-weight:600;font-size:1.2rem;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.item{display:flex;align-items:center;gap:12px;padding:9px 0;font-size:1.02rem;cursor:pointer}
+.item input{width:22px;height:22px;margin:0;accent-color:#10a877;flex:none}.item.done span{text-decoration:line-through;color:#a3a6c2}
+.item em{font-style:normal;color:#9a9dbd;font-size:.75rem;margin-left:auto;text-align:right}
+.bar{height:12px;background:#e7e8f6;border-radius:99px;overflow:hidden;margin:6px 0 6px;box-shadow:inset 0 1px 2px #0001}.bar div{height:100%;background:var(--chrome);transition:.4s;border-radius:99px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.hide{display:none}
+.cheer{text-align:center;font-family:var(--serif);font-size:1.25rem;font-weight:600;color:#0d8f68}
+#count{color:var(--muted);font-size:.9rem}
+.install{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:18px;color:#fff;max-width:520px;margin:auto;
+background:linear-gradient(135deg,#141a5ce6,#3b1580e6);backdrop-filter:blur(10px);box-shadow:0 16px 36px -12px #120e3aaa,inset 0 -3px 0 #3fe0a8}
+.install span{font-size:1.6rem}.install b{display:block;font-family:var(--serif)}.install small{color:#d6d9ff}.install button{margin-left:auto;background:#ffffff22;border:0;color:#fff;border-radius:10px;width:32px;height:32px;cursor:pointer;flex:none}
+@media print{.install{display:none!important}}
+.hint{color:var(--muted);font-size:.88rem;line-height:1.5}
+.planbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.startpick small{display:block;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);font-weight:700}.startpick input{width:auto;margin:4px 0 0}
+.stats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.st{background:#fff;border-radius:99px;padding:6px 12px;font-size:.82rem;color:#3b3a6e;box-shadow:0 0 0 1px #e2e4f3}.st b{font-family:var(--serif);font-size:1rem;margin-right:2px}
+.st.good{background:linear-gradient(#fff,#fff) padding-box,var(--chrome) border-box;border:1.5px solid transparent;box-shadow:none;color:#0b6e4f}.st.warn{background:#fdeaf0;color:#be185d;box-shadow:none}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;background:#ffffffb3;padding:12px;border-radius:24px;box-shadow:0 18px 40px -24px #2a1b6e88,0 0 0 1px #e6e8f7}
+.wd{text-align:center;font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 0 2px;background:linear-gradient(90deg,var(--blue),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.cd{position:relative;min-height:128px;background:#fff;border-radius:16px;padding:8px 9px;cursor:pointer;transition:.2s;box-shadow:0 0 0 1px #e7e9f7,0 8px 18px -14px #2a1b6e88;overflow:hidden}
+.cd:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--violet),0 14px 26px -14px #6d28d988}
+.cd .dt{display:flex;align-items:baseline;gap:4px}.cd .dt b{font-family:var(--serif);font-size:1.15rem;color:#2a2766}.cd .dt span{font-size:.7rem;font-weight:700;color:var(--violet);text-transform:uppercase}
+.cd .e{font-size:1.9rem;margin:4px 0 2px}.cd .mn{font-family:var(--serif);font-weight:600;font-size:.95rem;line-height:1.2;overflow-wrap:break-word;-webkit-hyphens:auto;hyphens:auto}.cd .sub{font-size:.74rem;color:var(--muted);line-height:1.25}
+.cd .tag{display:inline-block;margin-top:5px;font-size:.62rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:99px;color:#0b3d2e;background:var(--chrome)}
+.cd.today{box-shadow:0 0 0 2.5px var(--blue),0 10px 22px -12px #2f5beaaa}.cd.today .dt b:after{content:" • Today";font-family:system-ui;font-size:.6rem;color:var(--blue);font-weight:800;letter-spacing:.5px}
+.cd.empty{background:#fafaff;box-shadow:0 0 0 1.5px #d6d9f5 inset}.cd.empty .plus{color:#a5abe6;font-size:1.6rem}
+.cd.lo{background:linear-gradient(160deg,#ecfdf5,#f0f3ff);box-shadow:0 0 0 1.5px #8ee6c4}.cd.lo .mn{color:#0b6e4f}
+.lochoice{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;cursor:pointer;margin:6px 0;padding:12px 14px;border-radius:16px;font-family:inherit;background:linear-gradient(#f4fffa,#f4fffa) padding-box,var(--chrome) border-box;border:1.5px solid transparent;color:var(--ink)}
+.lochoice span{font-size:1.8rem}.lochoice b{display:block;font-family:var(--serif);font-size:1.05rem}.lochoice small{color:var(--muted)}.lochoice.on{background:linear-gradient(#d5f5e8,#d5f5e8) padding-box,var(--chrome) border-box}
+.chip.new{background:#d5f5e8;border-color:#a7f3d0;color:#0b6e4f;font-weight:600}.chip.new:hover{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff}
+.irw{display:grid;grid-template-columns:96px minmax(0,1fr) 150px 38px;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid #eef0fa}.irw input,.irw select{margin:0;width:100%}
+@media(max-width:560px){.irw{grid-template-columns:84px minmax(0,1fr) 38px}.irw select{grid-column:1/3;grid-row:2;font-size:.9rem;padding:8px 10px}.irw .x{grid-row:1/3;grid-column:3;height:100%}}
+.results{display:grid;gap:8px;margin:8px 0}.res{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:#f6f7ff;border-radius:16px;padding:8px;cursor:pointer;font-family:inherit;font-size:1rem;color:var(--ink);box-shadow:0 0 0 1px #e2e4f7}
+.res:hover{box-shadow:0 0 0 2px var(--violet)}.res img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none;background:#e7e8f6}.res span{font-family:var(--serif);font-weight:600}.res small{display:block;font-family:system-ui;font-weight:400;color:var(--muted);font-size:.78rem}
+.found{display:flex;gap:12px;align-items:center;padding:10px;border-radius:16px;margin:4px 0 8px;background:linear-gradient(#f4fffa,#f4fffa) padding-box,var(--chrome) border-box;border:1.5px solid transparent}.found img{width:64px;height:64px;border-radius:12px;object-fit:cover}.found small{display:block;color:var(--muted)}
+.spin{width:38px;height:38px;margin:18px auto;border-radius:50%;border:4px solid #e2e4f7;border-top-color:var(--violet);animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.welcome{text-align:center}.welcome .e{font-size:2.6rem}.welcome h2{margin:4px 0}
+.addbox{background:#fff;border-radius:20px;padding:12px 14px;margin:10px 0;box-shadow:0 0 0 1px #e6e8f7}.addbox b{font-family:var(--serif);font-weight:600}.addbox a{color:var(--violet);font-weight:700}
+.rm{border:0;background:#f4f4fb;color:#9a9dbd;border-radius:8px;width:28px;height:28px;cursor:pointer;flex:none}.rm:hover{background:#fdeaf0;color:#be185d}
+.lib{display:flex;flex-direction:column;justify-content:space-between;cursor:default}.lib>div:first-child{cursor:pointer}.libbtn{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.libbtn .btn{padding:6px 10px;font-size:.78rem}
+.pd .pw{font-weight:800;color:#4338ca;text-transform:uppercase;letter-spacing:1px;font-size:6.5pt}.pd .plo{color:#0b6e4f}
+@media(max-width:640px){.cal{gap:3px;padding:5px;border-radius:18px}.cd{min-height:100px;padding:4px 3px;border-radius:10px}.cd .e{font-size:1.3rem;margin:2px 0}.cd .mn{font-size:.54rem;font-family:-apple-system,system-ui,sans-serif;font-weight:700;letter-spacing:-.25px}.cd .tag .tx{display:none}.cd .sub{font-size:.52rem;letter-spacing:-.2px}
+.cd .dt b{font-size:.9rem}.cd .dt span{font-size:.55rem}.cd .tag{font-size:.5rem;padding:1px 4px;letter-spacing:.3px}.wd{font-size:.6rem;letter-spacing:1px}.cd.today .dt b:after{content:""}}
+@media(max-width:500px){nav{flex-wrap:nowrap;gap:2px}nav button{padding:9px 11px;font-size:.82rem;white-space:nowrap}header h1{font-size:2rem}}
+.irow{display:flex;align-items:center;gap:8px;border-bottom:1px solid #eef0fa}.irow:last-child{border:0}.irow .item{flex:1;border:0}
+.price{border:0;background:linear-gradient(#fff,#fff) padding-box,var(--chrome) border-box;border:1.5px solid transparent;color:#0b6e4f;border-radius:6px;padding:5px 8px;font-weight:700;cursor:pointer;min-width:62px}
+.budget{position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:16px 18px;margin:10px 0 14px;background:radial-gradient(400px 160px at 0% 0%,#4f7bff66,transparent),radial-gradient(400px 200px at 100% 100%,#a855f766,transparent),linear-gradient(135deg,#141a5c,#2a1b6e 55%,#3b1580);box-shadow:0 20px 40px -20px #2a1b6eaa}.budget small{opacity:.75}.budget .bt{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.budget .bt b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:600;background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent}.budget small{letter-spacing:1.5px;text-transform:uppercase;font-size:.65rem}.budget .bt .ing b{display:inline;font-size:1.3rem}.budget .bar{background:#ffffff22}.budget input{background:#ffffffee;border:0}
+#printSheet{display:none;font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#1e1b4b;width:7.7in}
+body.printing #printSheet{display:block;position:absolute;left:-9999px}
+.ph{display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,#1e3a8a,#5b21b6);color:#fff;border-radius:10px;padding:9px 14px;border-left:0;box-shadow:inset 0 -3px 0 #3fe0a8}
+.pt{font-family:var(--serif);font-size:19pt;font-weight:600;letter-spacing:.3px}.ps{font-size:8.5pt;color:#34d399;font-weight:600;text-transform:uppercase;letter-spacing:1.2px}
+.pm{display:flex;gap:14px}.pm div{text-align:right}.pm small{display:block;font-size:6.5pt;color:#c7d2fe;text-transform:uppercase;letter-spacing:.6px}.pm b{font-size:10.5pt}.pm .ok{color:#34d399}.pm .bad{color:#f9a8d4}
+.pd{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 8px;font-size:7pt;padding:6px 2px;border-bottom:1.5px solid #4338ca;margin-bottom:6px;color:#3f4466}.pd b{color:#4338ca;margin-right:2px}
+.pb{columns:3;column-gap:14px}.pc{break-inside:avoid;margin:0 0 7px}
+.pc h4{margin:0 0 2px;font-family:var(--serif);font-size:8.5pt;letter-spacing:.3px!important;text-transform:none!important;text-transform:uppercase;letter-spacing:.8px;color:#0b6e4f;border-bottom:1.5px solid #34d399;padding-bottom:1px;display:flex;justify-content:space-between}.pc h4 i{font-style:normal;color:#8b929a}
+.pr{display:grid;grid-template-columns:9px auto minmax(0,1fr) auto;gap:4px;align-items:center;font-size:7.6pt;line-height:1.35;padding:.5px 0;border-bottom:.5px solid #eceef0}
+.bx{width:8px;height:8px;border:1px solid #4b5078;border-radius:2px}.pq{font-weight:700;color:#4338ca;max-width:1.1in}.pp{color:#4b5078;font-variant-numeric:tabular-nums}
+.pf{display:flex;justify-content:space-between;font-size:7pt;color:#8b929a;margin-top:4px;border-top:1px solid #dce0e5;padding-top:3px}
+@page{size:letter;margin:.4in}
+@media print{body{background:#fff}header,nav,main,.modal,.toast{display:none!important}#printSheet{display:block!important;position:static}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<header><div class="eyebrow">14-Day Dinner Planner</div><h1>🍽️ Dinner Quest</h1><p>Pick the dinners. The shopping list writes itself.</p></header>
+<nav><button data-t="plan" class="on">📅 Plan</button><button data-t="shop">🛒 Shopping List</button><button data-t="ideas">💡 Meal Ideas</button></nav>
+<main>
+<section id="plan">
+<div class="planbar"><div class="startpick"><small>Two weeks starting</small><input type="date" id="startDate" onchange="setStart(this.value)"></div>
+<div class="stats" id="stats"></div></div>
+<div class="row"><button class="btn alt" onclick="planMyself()">✍️ Plan it myself</button><button class="btn" onclick="loadStarter()">⭐ Use starter plan</button><button class="btn" onclick="randomFill()">🎲 Fill empty days</button><button class="btn" onclick="placeLeftovers()">🍱 Auto-place 4 leftover nights</button></div>
+<div id="days"></div>
+<p class="hint">Tap any day to choose a dinner or make it a leftover night. 🍱 Leftover nights use what's left from the dinner before, so they add nothing to the shopping list. The dinner before a leftover night is marked "Cook extra" and gets 1½× the meat and pasta on the list.</p></section>
+<section id="shop" class="hide">
+<div class="noprint"><div class="bar"><div id="prog"></div></div><div id="count"></div></div>
+<div class="row"><button class="btn alt" onclick="fitPrint();print()">🖨️ Print list</button><button class="btn" onclick="copyList()">📋 Copy remaining</button><button class="btn sm" onclick="resetChecks()">Reset checks</button>
+<label class="btn sm"><input type="checkbox" id="staples" style="width:auto;margin:0 6px 0 0" onchange="save();renderShop()">Add breakfast/lunch/snacks</label></div>
+<div class="noprint budget"><div class="bt"><div><small>Estimated total</small><b id="bTotal">$0</b></div><div><small>In cart so far</small><b id="bCart">$0</b></div><div><small>Budget</small><span class="ing"><b>$</b><input id="bGoal" type="number" inputmode="decimal" style="width:90px;margin:0" onchange="S.goal=+this.value||0;save();renderShop()"></span></div></div><div class="bar"><div id="bBar"></div></div><div id="bMsg"></div><small>Prices are rough estimates. Tap a price to change it to what your store charges.</small></div>
+<div class="noprint addbox"><b>➕ Add your own item</b><div class="ing"><input id="exQ" style="width:90px" placeholder="Amount"><input id="extra" placeholder="Item (e.g. bananas)" onkeydown="if(event.key==='Enter')addExtra()"></div><div class="ing"><select id="exC" style="width:100%"></select><button class="btn alt sm" onclick="addExtra()">Add to list</button></div><div id="hiddenNote"></div></div>
+<div id="printCols"></div></section>
+<section id="ideas" class="hide"><p class="hint">Tap a meal to see what's in it. Creating a new meal? Type its name and tap 🔎 to look up the ingredients online. Use ✏️ Edit to change the name, emoji or ingredients, or create your own meal.</p><div class="row"><button class="btn alt" onclick="editMeal(null)">➕ Create a new meal</button></div><div class="grid" id="lib"></div></section>
+</main>
+<div id="printSheet"></div>
+<div class="modal" id="m"><div class="sheet" id="sheet"></div></div>
+<script>
+const CATS=["Meat & Protein","Dairy & Refrigerated","Bread & Tortillas","Pasta & Boxed","Frozen","Canned & Jarred","Produce","Condiments & Seasonings","Breakfast, Lunch & Snacks","Other"];
+const C=i=>CATS[i];
+// [name, emoji, [[item, qty, catIndex]...]]
+const BASE=[
+["Steak Dinner","🥩",[["Sirloin steak","1½–2 lbs",0],["Instant mashed potatoes","1 box",3],["Frozen corn","1 bag",4],["Butter","1 package",1],["Milk","1 gallon",1],["Montreal steak seasoning","",7],["Steak sauce","",7]]],
+["Spaghetti","🍝",[["Ground beef","1 lb",0],["Spaghetti noodles","1 box",3],["Spaghetti sauce","1 jar",5],["Frozen garlic bread","1 package",4],["Parmesan cheese","1 container",1]]],
+["Pork Chops","🐖",[["Pork chops","4",0],["Breadcrumbs","1 container",3],["Kraft macaroni and cheese","1 box",3],["Instant mashed potatoes","1 box",3],["Eggs","",0],["Butter","",1],["Milk","",1],["Lawry's seasoned salt","",7]]],
+["Beef Stroganoff","🍲",[["Ground beef","1 lb",0],["Egg noodles","1 bag",3],["Cream of mushroom soup","2 cans",5],["Beef broth","1 container",5],["Sour cream","1 container",1],["Yellow onion","1",6]]],
+["Pizza Night","🍕",[["Frozen pepperoni pizza","2 large",4],["Cheesy breadsticks","1 package",4]]],
+["Breakfast for Dinner","🥓",[["Bacon","1 package",0],["Eggs","8",0],["Hash browns","1 bag",4],["Sandwich bread","1 loaf",2],["Butter","",1]]],
+["Bacon Cheeseburgers","🍔",[["Ground beef","1½ lbs",0],["Bacon","1 package",0],["American cheese slices","1 package",1],["Hamburger buns","1 package",2],["French fries","1 bag",4],["Ketchup","",7],["Mustard","",7],["Lettuce (optional)","1 head",6]]],
+["Chicken Alfredo","🍗",[["Boneless chicken breast","2 lbs",0],["Fettuccine noodles","1 box",3],["Alfredo sauce","2 jars",5],["Frozen garlic bread","1 package",4],["Garlic powder","",7]]],
+["Taco Night","🌮",[["Ground beef","1½ lbs",0],["Taco seasoning","1 packet",5],["Hard taco shells","1 box",2],["Flour tortillas","1 package",2],["Shredded cheddar cheese","1 bag",1],["Sour cream","1 container",1],["Lettuce (optional)","1 head",6]]],
+["Chicken Tenders","🐔",[["Frozen chicken tenders","1 large bag",4],["French fries","1 bag",4],["Ranch dressing","",7],["Barbecue sauce","",7]]],
+["Philly Cheesesteaks","🥖",[["Thinly sliced steak (Steak-umm)","1–1½ lbs",0],["Provolone cheese","1 package",1],["Hoagie rolls","1 package",2],["Tater tots","1 bag",4],["Yellow onion","1",6],["Green bell pepper (optional)","1",6]]],
+["Meatloaf Dinner","🍖",[["Ground beef","2 lbs",0],["Meatloaf seasoning","1 packet",5],["Breadcrumbs","",3],["Eggs","2",0],["Ketchup","",7],["Instant mashed potatoes","1 box",3],["Brown gravy","2 packets",5],["Frozen corn","1 bag",4]]],
+["Chicken Quesadillas","🫓",[["Boneless chicken breast","2 lbs",0],["Flour tortillas","1 large package",2],["Shredded cheddar cheese","1 bag",1],["Shredded mozzarella cheese","1 bag",1],["Tortilla chips","1 bag",8],["Salsa","1 jar",5]]],
+["Sloppy Joes","🥪",[["Ground beef","1½ lbs",0],["Manwich sloppy joe sauce","1 can",5],["Hamburger buns","1 package",2],["Kraft macaroni and cheese","2 boxes",3]]],
+["Grilled Cheese & Tomato Soup","🧀",[["Sandwich bread","1 loaf",2],["American cheese slices","1 package",1],["Tomato soup","2 cans",5],["Butter","",1]]],
+["Chili Cheese Dogs","🌭",[["Hot dogs","1 package",0],["Hot dog buns","1 package",2],["Canned chili","2 cans",5],["Shredded cheddar cheese","1 bag",1]]],
+["Hamburger Helper","🥘",[["Ground beef","1 lb",0],["Hamburger Helper","1 box",3],["Milk","",1]]],
+["Biscuits & Sausage Gravy","🍳",[["Breakfast sausage","1 lb",0],["Refrigerated biscuits","1 can",1],["Country gravy mix","2 packets",5],["Milk","",1]]],
+["Loaded Baked Potatoes","🥔",[["Potatoes","5 lb bag",6],["Bacon","1 package",0],["Shredded cheddar cheese","1 bag",1],["Sour cream","1 container",1],["Butter","",1]]],
+["French Toast & Bacon","🍞",[["Sandwich bread","1 loaf",2],["Eggs","6",0],["Milk","",1],["Bacon","1 package",0],["Pancake syrup","1 bottle",8]]],
+["Walking Tacos","🌯",[["Ground beef","1 lb",0],["Taco seasoning","1 packet",5],["Snack-size Fritos/Doritos","1 box",8],["Shredded cheddar cheese","1 bag",1],["Sour cream","1 container",1]]],
+["Chicken Parmesan","🍅",[["Boneless chicken breast","2 lbs",0],["Breadcrumbs","1 container",3],["Eggs","2",0],["Spaghetti sauce","1 jar",5],["Shredded mozzarella cheese","1 bag",1],["Spaghetti noodles","1 box",3],["Parmesan cheese","",1]]],
+["BBQ Pulled Pork Sandwiches","🐷",[["Pork shoulder","3 lbs",0],["Barbecue sauce","1 bottle",7],["Hamburger buns","1 package",2]]],
+["Homemade Nachos","🧀",[["Ground beef","1 lb",0],["Taco seasoning","1 packet",5],["Tortilla chips","1 bag",8],["Shredded cheddar cheese","1 bag",1],["Salsa","1 jar",5],["Sour cream","",1]]],
+["Breakfast Burritos","🌯",[["Eggs","10",0],["Breakfast sausage","1 lb",0],["Flour tortillas","1 package",2],["Shredded cheddar cheese","1 bag",1],["Hash browns","1 bag",4],["Salsa","",5]]],
+["Baked Ziti","🍝",[["Ground beef","1 lb",0],["Ziti pasta","1 box",3],["Spaghetti sauce","2 jars",5],["Shredded mozzarella cheese","1 bag",1],["Ricotta cheese","1 container",1]]],
+["Swedish Meatballs & Noodles","🧆",[["Frozen meatballs","1 bag",4],["Egg noodles","1 bag",3],["Cream of mushroom soup","1 can",5],["Beef broth","1 container",5],["Sour cream","1 container",1]]],
+["Chicken Fried Steak & Gravy","🥩",[["Frozen chicken fried steaks","1 box",4],["Country gravy mix","2 packets",5],["Instant mashed potatoes","1 box",3],["Milk","",1]]],
+["Personal Pizzas","🍕",[["Naan or English muffins","1 package",2],["Pizza sauce","1 jar",5],["Shredded mozzarella cheese","1 bag",1],["Pepperoni","1 package",0]]],
+["Grilled Ham & Cheese","🥪",[["Sandwich bread","1 loaf",2],["Deli ham","1 package",0],["American cheese slices","1 package",1],["Butter","",1]]],
+["Boneless Buffalo Wings","🔥",[["Frozen boneless wings","1 bag",4],["Buffalo sauce","1 bottle",7],["Ranch dressing","",7],["French fries","1 bag",4]]],
+["BBQ Chicken & Mac","🍗",[["Boneless chicken breast","2 lbs",0],["Barbecue sauce","1 bottle",7],["Kraft macaroni and cheese","2 boxes",3]]],
+["Beef & Cheese Burritos","🌯",[["Ground beef","1 lb",0],["Taco seasoning","1 packet",5],["Flour tortillas","1 package",2],["Refried beans","1 can",5],["Shredded cheddar cheese","1 bag",1]]],
+["Chili & Cornbread","🌶️",[["Ground beef","1 lb",0],["Chili beans","2 cans",5],["Diced tomatoes","1 can",5],["Chili seasoning","1 packet",5],["Cornbread mix","2 boxes",3],["Eggs","2",0],["Shredded cheddar cheese","1 bag",1]]]
+];
+const STAPLES=[["Cereal","2 boxes"],["Peanut butter","1 jar"],["Jelly","1 jar"],["Pancake mix","1 box"],["Pancake syrup","1 bottle"],["Potato chips","2 bags"],["Crackers","1 box"],["Cookies","1 package"],["Microwave popcorn","1 box"],["Granola bars","1 box"],["Ice cream",""],["Soft drinks",""],["Juice",""],["Frozen waffles","1 box"],["Frozen breakfast sandwiches","1 box"],["Pizza rolls","1 box"],["Hot Pockets","1 box"],["Ramen noodles","4 packages"],["Deli turkey","1 package"],["String cheese","1 package"],["Salt",""],["Black pepper",""],["Vegetable oil",""],["Nonstick cooking spray",""],["Mayonnaise",""]];
+const LO="__LEFTOVER__",LO_SPOTS=[3,6,10,13];
+const STARTER=["Steak Dinner","Pork Chops","Spaghetti",LO,"Taco Night","Beef Stroganoff",LO,"Chicken Alfredo","Bacon Cheeseburgers","Meatloaf Dinner",LO,"Philly Cheesesteaks","Sloppy Joes",LO];
+const WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function nextSunday(){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+((7-d.getDay())%7));return d.toISOString().slice(0,10)}
+const emptyPlan=()=>Array.from({length:14},(_,i)=>LO_SPOTS.includes(i)?LO:null);
+const toMeal=m=>({name:m[0],emoji:m[1],items:m[2].map(i=>({n:i[0],q:i[1],c:C(i[2])}))});
+let FIRST=!localStorage.getItem("dq");
+let S=JSON.parse(localStorage.getItem("dq")||"null")||{meals:BASE.map(toMeal),plan:emptyPlan(),checks:{},extras:[],staples:true};
+S.start=S.start||nextSunday();S.hidden=S.hidden||{};S.extras=(S.extras||[]).map(e=>typeof e==="string"?{n:e,q:"",c:"Other"}:e);
+const save=()=>{S.staples=document.getElementById("staples").checked;localStorage.setItem("dq",JSON.stringify(S))};
+const find=n=>S.meals.find(m=>m.name.toLowerCase()===String(n||"").toLowerCase());
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=id=>document.getElementById(id);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x===b));["plan","shop","ideas"].forEach(t=>$(t).classList.toggle("hide",t!==b.dataset.t));render()});
+function dateOf(i){const d=new Date(S.start+"T12:00:00");d.setDate(d.getDate()+i);return d}
+const dLabel=i=>{const d=dateOf(i);return WD[d.getDay()]+" "+(d.getMonth()+1)+"/"+d.getDate()};
+const longLabel=i=>dateOf(i).toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+function loSource(i){for(let j=i-1;j>=0;j--){if(S.plan[j]===LO)continue;const m=find(S.plan[j]);if(m)return m}return null}
+const feedsLeftover=i=>S.plan[i]!==LO&&find(S.plan[i])&&(()=>{for(let j=i+1;j<14;j++){if(S.plan[j]===LO)return true;if(find(S.plan[j]))return false}return false})();
+function setStart(v){if(!v)return;const d=new Date(v+"T12:00:00");d.setDate(d.getDate()-d.getDay());S.start=d.toISOString().slice(0,10);save();render();if(dateOf(0).toISOString().slice(0,10)!==v)toast("Moved to Sunday "+(d.getMonth()+1)+"/"+d.getDate())}
+function renderDays(){$("startDate").value=S.start;const today=new Date().toDateString();
+let h='<div class="cal">'+WD.map(w=>`<div class="wd">${w}</div>`).join("");
+S.plan.forEach((n,i)=>{const d=dateOf(i),isT=d.toDateString()===today,first=i===0||d.getDate()===1;
+const top=`<div class="dt"><b>${d.getDate()}</b>${first?`<span>${d.toLocaleDateString(undefined,{month:"short"})}</span>`:""}</div>`;
+if(i===7)h+="";
+if(n===LO){const src=loSource(i);h+=`<div class="cd lo ${isT?"today":""}" onclick="pick(${i})">${top}<div class="e">🍱</div><div class="mn">Leftovers</div><div class="sub">${src?esc(src.name):"from earlier"}</div></div>`;return}
+const m=find(n);h+=m?`<div class="cd ${isT?"today":""}" onclick="pick(${i})">${top}<div class="e">${m.emoji}</div><div class="mn">${esc(m.name)}</div>${feedsLeftover(i)?'<div class="tag"><span class="tx">Cook </span>extra</div>':""}</div>`
+:`<div class="cd empty ${isT?"today":""}" onclick="pick(${i})">${top}<div class="e plus">＋</div><div class="sub">Pick dinner</div></div>`});
+$("days").innerHTML=h+"</div>";
+const lo=S.plan.filter(x=>x===LO).length,cook=S.plan.filter(x=>find(x)).length,empty=14-lo-cook;
+$("stats").innerHTML=`<span class="st"><b>${cook}</b> cooking</span><span class="st ${lo===4?"good":"warn"}"><b>${lo}</b>/4 leftover</span>${empty?`<span class="st"><b>${empty}</b> open</span>`:""}`+(lo!==4?`<button class="btn sm" onclick="placeLeftovers()">Fix leftovers</button>`:"")}
+function pick(i){const src=loSource(i);openM(`<h2>${longLabel(i)}</h2><p class="hint" style="margin-top:-6px">What's for dinner?</p>
+<button class="lochoice ${S.plan[i]===LO?"on":""}" onclick="setLO(${i})"><span>🍱</span><div><b>Leftover night</b><small>${src?"Eat what's left of "+esc(src.name):"Use up food from an earlier dinner"}</small></div></button>
+<input id="q" placeholder="Search or type a meal… like Sloppy Joes" oninput="filt(${i})"><div class="chips" id="ch"></div><div class="row"><button class="btn sm" onclick="S.plan[${i}]=null;save();close_();render()">Clear this day</button><button class="btn sm" onclick="close_()">Cancel</button></div>`);filt(i)}
+function setLO(i){const lo=S.plan.filter((x,j)=>x===LO&&j!==i).length;if(S.plan[i]!==LO&&lo>=4&&!confirm("You already have 4 leftover nights. Add another one anyway?"))return;S.plan[i]=LO;save();close_();render();toast("🍱 Leftover night set")}
+function filt(i){const q=$("q").value.trim().toLowerCase();const list=S.meals.filter(m=>m.name.toLowerCase().includes(q));
+$("ch").innerHTML=list.map(m=>`<button class="chip" onclick="setDay(${i},'${esc(m.name).replace(/'/g,"\\'")}')">${m.emoji} ${esc(m.name)}</button>`).join("")+(q&&!find(q)?`<button class="chip new" onclick="lookup(${i},$('q').value)">🔎 Look up "${esc($("q").value.trim())}" online</button><button class="chip" onclick="editMeal(null,${i},$('q').value.trim())">✍️ Type ingredients myself</button>`:"")}
+function setDay(i,n){S.plan[i]=n;save();close_();render();toast(`${find(n).emoji} ${n} added. Ingredients are on the list.`)}
+function planMyself(){if(S.plan.some(x=>find(x))&&!confirm("Start a blank two weeks? The 4 leftover nights will be placed for you, and you can move them."))return;S.plan=emptyPlan();save();close_();render();toast("Blank plan ready. Tap a day to pick dinner.")}
+function loadStarter(){if(S.plan.some(x=>find(x))&&!confirm("Replace your plan with the starter plan?"))return;S.plan=STARTER.slice();save();close_();render()}
+function randomFill(){const used=new Set(S.plan);let pool=S.meals.filter(m=>!used.has(m.name));S.plan=S.plan.map(n=>{if(n===LO||find(n))return n;if(!pool.length)pool=S.meals.slice();return pool.splice(Math.floor(Math.random()*pool.length),1)[0].name});save();render()}
+function placeLeftovers(){const meals=S.plan.filter(x=>x!==LO&&x);const free=S.plan.map((x,i)=>x===LO||!x?i:-1).filter(i=>i>=0);
+let p=Array(14).fill(null);LO_SPOTS.forEach(i=>p[i]=LO);let k=0;for(let i=0;i<14;i++)if(p[i]!==LO&&k<meals.length)p[i]=meals[k++];
+const bumped=meals.length-k;S.plan=p;save();render();toast(bumped?`4 leftover nights placed. ${bumped} meal(s) didn't fit.`:"4 leftover nights placed")}
+function clearPlan(){planMyself()}
+function scaleQ(q,f){if(!q||/[–-]/.test(q))return q;const r=q.replace(/(\d)½/,"$1.5").replace(/^½/,"0.5").match(/^(\d+(?:\.\d+)?)\s*(.*)$/);if(!r)return q;let n=+r[1]*f;const lb=/^lbs?$/i.test(r[2]);n=lb||!r[2]?(lb?Math.round(n*2)/2:Math.ceil(n)):Math.ceil(n);
+let u=r[2];if(n>1&&u&&!/s$/.test(u))u=({box:"boxes",loaf:"loaves",lb:"lbs"})[u]||u+"s";return String(n).replace(/\.5$/,"½")+(u?" "+u:"")}
+function buildList(){const map={};const add=(n,q,c,src)=>{const k=n.toLowerCase();if(!map[k])map[k]={n,c,q:[],src:new Set()};if(q)map[k].q.push(q);if(src)map[k].src.add(src)};
+S.plan.forEach((n,i)=>{if(n===LO)return;const m=find(n);if(!m)return;const x=feedsLeftover(i);m.items.forEach(it=>add(it.n,x&&/Meat|Pasta/.test(it.c)?scaleQ(it.q,1.5):it.q,it.c,dLabel(i)))});
+if(S.staples)STAPLES.forEach(s=>add(s[0],s[1],/Salt|pepper|oil|spray|Mayo/i.test(s[0])?C(7):C(8)));
+S.extras.forEach(e=>{add(e.n,e.q,e.c,"Added");map[e.n.toLowerCase()].extra=true});Object.keys(map).forEach(k=>{if(S.hidden[k])delete map[k]});Object.keys(map).forEach(k=>map[k].cost=costOf(k,map[k].q,map[k].c));return map}
+function renderShop(){$("staples").checked=S.staples;if(!$("exC").options.length)$("exC").innerHTML=CATS.map(c=>`<option ${c==="Other"?"selected":""}>${c}</option>`).join("");
+const hc=Object.keys(S.hidden).length;$("hiddenNote").innerHTML=hc?`<small>${hc} item${hc>1?"s":""} removed (already at home). <a href="#" onclick="restoreHidden();return false">Put back</a></small>`:"";const map=buildList();const keys=Object.keys(map);let done=0;
+$("printCols").innerHTML=CATS.map(c=>{const its=keys.filter(k=>map[k].c===c).sort();if(!its.length)return"";return`<div class="cat"><h3>${c}</h3>`+its.map(k=>{const it=map[k],ck=!!S.checks[k];if(ck)done++;
+const q=sumQ(it.q);return`<div class="irow"><label class="item ${ck?"done":""}"><input type="checkbox" ${ck?"checked":""} onchange="chk('${k.replace(/'/g,"\\'")}',this.checked)"><span>${q?`<b>${esc(q)}</b> `:""}${esc(it.n)}</span><em>${[...it.src].slice(0,3).join(", ")}${it.src.size>3?"…":""}</em></label><button class="price" onclick="editPrice('${k.replace(/'/g,"\\'")}')">${money(it.cost)}</button><button class="rm" title="Remove" onclick="rmItem('${k.replace(/'/g,"\\'")}')">✕</button></div>`}).join("")+"</div>"}).join("");
+let tot=0,cart=0;keys.forEach(k=>{tot+=map[k].cost;if(S.checks[k])cart+=map[k].cost});
+$("bTotal").textContent=money(tot);$("bCart").textContent=money(cart);$("bGoal").value=S.goal||"";
+const g=S.goal||0,pct=g?Math.min(100,tot/g*100):0;$("bBar").style.width=pct+"%";$("bBar").style.background=tot>g&&g?"#db2777":"linear-gradient(90deg,#2563eb,#7c3aed 55%,#12b886 80%,#a7f3d0)";
+$("bMsg").innerHTML=g?(tot<=g?`<b style="color:#4338ca">${money(g-tot)} under budget</b>`:`<b style="color:#db2777">${money(tot-g)} over budget — try swapping a meal</b>`):"Set a budget to see how you're doing.";
+buildPrint(map,keys,tot,cart);
+$("prog").style.width=(keys.length?done/keys.length*100:0)+"%";$("count").innerHTML=done===keys.length&&keys.length?`<div class="cheer">🎉 All done! Great shopping!</div>`:`${done} of ${keys.length} items in the cart`}
+
+const PRICE={"ground beef":[5.5,"lb"],"sirloin steak":[10,"lb"],"thinly sliced steak (steak-umm)":[9,"lb"],"boneless chicken breast":[4,"lb"],"pork chops":[1.75,"ea"],"pork shoulder":[3,"lb"],"bacon":[6.5],"eggs":[0.3,"ea"],"breakfast sausage":[5],"hot dogs":[4],"deli ham":[5],"deli turkey":[5],"pepperoni":[3.5],
+"milk":[4],"butter":[5],"shredded cheddar cheese":[3.5],"shredded mozzarella cheese":[3.5],"american cheese slices":[3.5],"provolone cheese":[4],"sour cream":[2.5],"parmesan cheese":[4.5],"string cheese":[5],"ricotta cheese":[3.5],"refrigerated biscuits":[3],
+"sandwich bread":[3],"hamburger buns":[3],"hot dog buns":[3],"hoagie rolls":[4],"flour tortillas":[3.5],"hard taco shells":[3],"naan or english muffins":[4],
+"spaghetti noodles":[1.75],"egg noodles":[3],"fettuccine noodles":[2],"ziti pasta":[2],"kraft macaroni and cheese":[1.5],"ramen noodles":[0.5],"hamburger helper":[2.5],"instant mashed potatoes":[2.75],"breadcrumbs":[2.5],"cornbread mix":[1.5],
+"frozen pepperoni pizza":[6,"ea"],"cheesy breadsticks":[5],"frozen garlic bread":[4],"hash browns":[3.5],"french fries":[4],"tater tots":[4],"frozen corn":[2],"frozen chicken tenders":[10],"frozen meatballs":[8],"frozen chicken fried steaks":[8],"frozen boneless wings":[10],"frozen waffles":[3.5],"frozen breakfast sandwiches":[8],"pizza rolls":[6],"hot pockets":[7],
+"spaghetti sauce":[3],"alfredo sauce":[3.5],"cream of mushroom soup":[1.5],"manwich sloppy joe sauce":[2.5],"taco seasoning":[1.25],"brown gravy":[1.25],"country gravy mix":[1.25],"meatloaf seasoning":[1.5],"chili seasoning":[1.25],"beef broth":[2.75],"salsa":[3.5],"tomato soup":[1.25],"canned chili":[2.5],"pizza sauce":[2.5],"refried beans":[1.5],"chili beans":[1.25],"diced tomatoes":[1.25],
+"potatoes":[5],"yellow onion":[1,"ea"],"green bell pepper (optional)":[1.25,"ea"],"lettuce (optional)":[2,"ea"],
+"ketchup":[3],"mustard":[2],"mayonnaise":[4.5],"ranch dressing":[3.5],"barbecue sauce":[2.75],"steak sauce":[4.5],"buffalo sauce":[3.5],"salt":[1],"black pepper":[3.5],"garlic powder":[2.5],"lawry's seasoned salt":[4],"montreal steak seasoning":[4.5],"vegetable oil":[4],"nonstick cooking spray":[3.5],
+"cereal":[4.5],"peanut butter":[3.5],"jelly":[3],"pancake mix":[3],"pancake syrup":[3],"potato chips":[4.5],"tortilla chips":[4],"snack-size fritos/doritos":[8],"crackers":[3.5],"cookies":[4],"microwave popcorn":[4],"granola bars":[3.5],"ice cream":[5],"soft drinks":[7],"juice":[3.5]};
+
+function sumQ(qs){if(qs.length<2)return qs[0]||"";const groups={},order=[],odd=[];
+const norm=u=>{u=u.trim().toLowerCase();const m={"loaves":"loaf","boxes":"box","lbs":"lb","packages":"package","packets":"packet","bags":"bag","jars":"jar","cans":"can","containers":"container","heads":"head","large":"large"};if(m[u])return m[u];if(u.startsWith("large "))u=u.slice(6);return u.replace(/s$/,"")};
+const plur=(n,u)=>{if(!u)return String(n);if(n<=1)return n+" "+u;const m={loaf:"loaves",box:"boxes",lb:"lbs"};return n+" "+(m[u]||(u.endsWith("bag")||u.endsWith("package")?u+"s":u+"s"))};
+qs.forEach(q=>{const r=q.replace(/(\d)½/,"$1.5").replace(/^½/,"0.5").match(/^(\d+(?:\.\d+)?)\s*(.*)$/);if(!r||/[–-]/.test(q)){odd.push(q);return}const u=norm(r[2]);if(!(u in groups)){groups[u]=0;order.push(u)}groups[u]+=+r[1]});
+const fmt=n=>String(n).replace(/\.5$/,"½").replace(/^0½/,"½");
+return [...order.map(u=>plur(fmt(groups[u]),u).replace(/^(\S+) /,(a,b)=>b+" ")),...odd].join(" + ")}
+const money=n=>"$"+(Math.round(n*100)/100).toFixed(2);
+function num(q){if(!q)return 0;q=q.replace(/½/g,".5").replace(/(\d)\s*\.5/,"$1.5");const m=q.match(/\d*\.?\d+(?=[^\d–-]*$)|\d*\.?\d+/g);if(!m)return 0;return Math.max(...m.map(Number))}
+const CATP={"Meat & Protein":7,"Dairy & Refrigerated":3.5,"Bread & Tortillas":3.5,"Pasta & Boxed":2.5,"Frozen":4.5,"Canned & Jarred":2.5,"Produce":1.75,"Condiments & Seasonings":3.5,"Breakfast, Lunch & Snacks":4,"Other":3.5};
+function costOf(k,qs,c){if(S.prices&&S.prices[k]!=null)return S.prices[k];const [p,u]=PRICE[k]||[CATP[c]||4];if(!qs.length)return p;
+return qs.reduce((t,q)=>{let n=num(q);if(u==="lb"){if(/kg/i.test(q))n*=2.2;else if(/\d\s*(g|grams?)\b/i.test(q))n/=454;else if(/oz/i.test(q))n/=16;else if(/cups?|tbsp|tsp/i.test(q))n=1;return t+p*Math.max(n||1,.25)}if(u==="ea"){if(!n||n>36||/[a-z]{2,}/i.test(q.replace(/large|medium|small|whole/gi,"")))n=1;return t+p*n}if(!PRICE[k])return t+p;return t+p*(/(jar|box|boxes|can|packet|bag|package|loaves|large)/i.test(q)&&n?n:1)},0)}
+function editPrice(k){const v=prompt("What does this cost at your store? (total for the amount needed)",(buildList()[k].cost).toFixed(2));if(v===null)return;S.prices=S.prices||{};if(v.trim()==="")delete S.prices[k];else S.prices[k]=+v.replace(/[^\d.]/g,"")||0;save();renderShop()}
+function buildPrint(map,keys,tot,cart){const days=WD.map(w=>`<span class="pw">${w}</span>`).join("")+S.plan.map((n,i)=>{const d=dateOf(i);const m=find(n);return`<span class="${n===LO?"plo":""}"><b>${d.getMonth()+1}/${d.getDate()}</b> ${n===LO?"Leftovers":m?esc(m.name):"—"}</span>`}).join("");
+const body=CATS.map(c=>{const its=keys.filter(k=>map[k].c===c).sort();if(!its.length)return"";return`<div class="pc"><h4>${c}<i>${its.length}</i></h4>`+its.map(k=>{const it=map[k];const q=sumQ(it.q);return`<div class="pr"><span class="bx"></span><span class="pq">${esc(q)}</span><span class="pn">${esc(it.n)}</span><span class="pp">${money(it.cost)}</span></div>`}).join("")+"</div>"}).join("");
+const g=S.goal||0;
+$("printSheet").innerHTML=`<div class="ph"><div><div class="pt">Dinner Quest</div><div class="ps">Shopping list · ${dLabel(0)} – ${dLabel(13)}</div></div><div class="pm"><div><small>Items</small><b>${keys.length}</b></div><div><small>Est. total</small><b>${money(tot)}</b></div>${g?`<div><small>Budget</small><b>${money(g)}</b></div><div><small>${tot<=g?"Under":"Over"}</small><b class="${tot<=g?"ok":"bad"}">${money(Math.abs(g-tot))}</b></div>`:""}<div><small>Printed</small><b>${new Date().toLocaleDateString()}</b></div></div></div>
+<div class="pd">${days}</div><div class="pb">${body}</div><div class="pf"><span>Prices are estimates</span><span>Shopper total: $________</span></div>`}
+function fitPrint(){const el=$("printSheet");el.style.zoom=1;document.body.classList.add("printing");const max=10.1*96;let z=1;while(el.scrollHeight*z>max&&z>.55)z-=.03;el.style.zoom=z;document.body.classList.remove("printing")}
+addEventListener("beforeprint",fitPrint);
+function chk(k,v){S.checks[k]=v;save();renderShop()}
+function resetChecks(){S.checks={};save();renderShop()}
+function addExtra(){const v=$("extra").value.trim();if(!v)return;S.extras.push({n:v,q:$("exQ").value.trim(),c:$("exC").value});delete S.hidden[v.toLowerCase()];$("extra").value="";$("exQ").value="";save();renderShop();toast("Added "+v)}
+function rmItem(k){const i=S.extras.findIndex(e=>e.n.toLowerCase()===k);if(i>=0)S.extras.splice(i,1);else S.hidden[k]=true;save();renderShop()}
+function restoreHidden(){S.hidden={};save();renderShop()}
+function copyList(){const map=buildList();const t=Object.keys(map).filter(k=>!S.checks[k]).map(k=>"- "+(sumQ(map[k].q)+" "+map[k].n).trim()).join("\n");navigator.clipboard?.writeText(t).then(()=>toast("Copied!"),()=>prompt("Copy this:",t))}
+function renderLib(){$("lib").innerHTML=S.meals.map((m,i)=>`<div class="day lib"><div onclick="showMeal(${i})"><div class="e">${m.emoji}</div><h3>${esc(m.name)}</h3><small>${m.items.map(x=>esc(x.n)).slice(0,4).join(", ")}${m.items.length>4?"…":""}</small></div><div class="libbtn"><button class="btn sm" onclick="editMeal(${i})">✏️ Edit</button><button class="btn sm" onclick="addToPlan(${i})">📅 Add to plan</button></div></div>`).join("")}
+function addToPlan(i){const d=S.plan.findIndex(x=>!x||(!find(x)&&x!==LO));if(d<0)return toast("No open days. Clear a day on the calendar first.");S.plan[d]=S.meals[i].name;save();render();toast(S.meals[i].emoji+" Added to "+longLabel(d))}
+function showMeal(i){const m=S.meals[i];openM(`<h2>${m.emoji} ${esc(m.name)}</h2><ul>${m.items.map(x=>`<li>${x.q?"<b>"+esc(x.q)+"</b> ":""}${esc(x.n)}</li>`).join("")}</ul><div class="row"><button class="btn alt" onclick="editMeal(${i})">✏️ Edit</button><button class="btn sm" onclick="if(confirm('Delete this meal?')){S.meals.splice(${i},1);save();close_();render()}">Delete</button><button class="btn sm" onclick="close_()">Close</button></div>`)}
+
+const API="https://www.themealdb.com/api/json/v1/1/";
+const AISLE=[[/chicken|beef|steak|pork|bacon|sausage|ham\b|turkey|lamb|mince|ground|meatball|shrimp|prawn|salmon|fish|tuna|cod|egg|chorizo|pepperoni|hot dog/i,0],
+[/milk|butter|cheese|cream|yogurt|yoghurt|cheddar|mozzarella|parmesan|ricotta|feta|sour cream|creme|crème/i,1],
+[/bread|bun|roll|tortilla|pitta|pita|naan|baguette|bagel|muffin|wrap|taco shell/i,2],
+[/pasta|spaghetti|noodle|macaroni|penne|lasagne|lasagna|fettuccine|rice|flour|oats|breadcrumb|couscous|quinoa|sugar|baking|yeast|cornstarch|cornflour/i,3],
+[/frozen|peas|ice cream/i,4],
+[/tomato puree|tomato paste|tinned|canned|chopped tomatoes|passata|stock|broth|beans|soup|sauce|salsa|chickpea|lentil|coconut milk|tomato sauce/i,5],
+[/onion|garlic|potato|carrot|celery|pepper\b|bell pepper|chilli|chili\b|tomato|lettuce|spinach|mushroom|lemon|lime|apple|banana|ginger|parsley|cilantro|coriander|basil|thyme|rosemary|herb|cucumber|zucchini|courgette|broccoli|cabbage|avocado|scallion|spring onion|leek|corn|squash|berries/i,6],
+[/salt|pepper|oil|vinegar|ketchup|mustard|mayo|paprika|cumin|oregano|cinnamon|nutmeg|spice|seasoning|powder|soy|worcestershire|honey|syrup|bay|flakes|vanilla|sesame/i,7]];
+function aisleFor(n){for(const [r,c] of AISLE)if(r.test(n))return CATS[c];return "Other"}
+const EMO=[[/pancake|waffle/i,"🥞"],[/pizza/i,"🍕"],[/burger/i,"🍔"],[/taco|burrito|fajita|enchilada/i,"🌮"],[/pasta|spaghetti|lasagn|noodle|macaroni/i,"🍝"],[/chicken/i,"🍗"],[/beef|steak/i,"🥩"],[/pork|bacon/i,"🥓"],[/soup|stew|chili|curry/i,"🍲"],[/fish|salmon|shrimp|prawn/i,"🐟"],[/rice/i,"🍚"],[/sandwich|joe/i,"🥪"],[/salad/i,"🥗"],[/cake|pie|tart|cookie|dessert/i,"🍰"],[/egg/i,"🍳"]];
+const emojiFor=n=>(EMO.find(([r])=>r.test(n))||[0,"🍽️"])[1];
+const tcase=s=>s.trim().replace(/\s+/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+async function searchOnline(q){const seen=new Map();const go=async t=>{const r=await fetch(API+"search.php?s="+encodeURIComponent(t));const j=await r.json();(j.meals||[]).forEach(m=>seen.set(m.idMeal,m))};
+await go(q);if(seen.size<3){const words=q.split(/\s+/).filter(w=>w.length>3);for(const w of words){await go(w);if(seen.size>=10)break}}return [...seen.values()].slice(0,10)}
+async function lookup(day,q){q=(q||"").trim();if(!q)return toast("Type a meal name first");
+openM(`<h2>🔎 Looking up "${esc(q)}"…</h2><div class="spin"></div><p class="hint">Searching an online recipe library for ingredients.</p>`);
+if(!navigator.onLine)return lookFail(day,q,"You're offline right now. Connect to Wi-Fi to look up meals, or type the ingredients yourself.");
+try{const res=await searchOnline(q);window._res=res;if(!res.length)return lookFail(day,q,`No recipes for "${esc(q)}" in the online library. You can type the ingredients yourself, and the app will remember them.`);
+openM(`<h2>Pick the closest match</h2><p class="hint">Tap a recipe to see its ingredients before adding it.</p><div class="results">${res.map((m,i)=>`<button class="res" onclick="previewOnline(${day==null?"null":day},${i},'${esc(q).replace(/'/g,"\\'")}')"><img src="${m.strMealThumb}/preview" alt="" loading="lazy"><span>${esc(m.strMeal)}<small>${esc(m.strArea||"")} ${esc(m.strCategory||"")}</small></span></button>`).join("")}</div>
+<div class="row"><button class="btn sm" onclick="editMeal(null,${day==null?"null":day},'${esc(q).replace(/'/g,"\\'")}')">✍️ None match — type it myself</button><button class="btn sm" onclick="close_()">Cancel</button></div>`)}
+catch(e){lookFail(day,q,"Couldn't reach the recipe library. Check the internet connection, or type the ingredients yourself.")}}
+function lookFail(day,q,msg){openM(`<h2>Hmm…</h2><p class="hint">${msg}</p><div class="row"><button class="btn alt" onclick="editMeal(null,${day==null?"null":day},'${esc(q).replace(/'/g,"\\'")}')">✍️ Type ingredients</button><button class="btn sm" onclick="close_()">Cancel</button></div>`)}
+function previewOnline(day,i,q){const m=window._res[i];const items=[];for(let k=1;k<=20;k++){const n=(m["strIngredient"+k]||"").trim();if(!n||/^water$/i.test(n))continue;items.push({n:tcase(n),q:(m["strMeasure"+k]||"").trim(),c:aisleFor(n)})}
+const name=q&&q.length>2&&!find(q)?tcase(q):m.strMeal;window._draft={name:find(name)?m.strMeal:name,emoji:emojiFor(m.strMeal+" "+q),items};
+editMeal(null,day,null,window._draft,`<div class="found"><img src="${m.strMealThumb}/preview" alt=""><div><b>Found: ${esc(m.strMeal)}</b><small>Check the ingredients. Remove anything you don't need, change amounts or aisles, then save.</small></div></div>`)}
+function editMeal(i,day,name,draft,banner){const m=draft||(i!=null?S.meals[i]:{name:name||"",emoji:"🍽️",items:[{n:"",q:"",c:C(0)}]});window._ed={i,day,old:m.name};
+openM(`<h2>${i!=null?"Edit":"New"} meal</h2>${banner||""}<div class="ing"><input id="em" style="width:70px" value="${m.emoji}"><input id="en" placeholder="Meal name" value="${esc(m.name)}"></div>${i==null&&!draft?`<button class="lochoice" onclick="lookup(${day==null?"null":day},$('en').value)"><span>🔎</span><div><b>Look up ingredients online</b><small>Type the meal name above, then tap here</small></div></button>`:""}<p><b>Ingredients</b> (amount, item, aisle)</p><div id="rows"></div><button class="btn sm" onclick="addRow()">➕ Add ingredient</button><div class="row"><button class="btn alt" onclick="saveMeal()">💾 Save meal</button><button class="btn sm" onclick="close_()">Cancel</button></div>`);m.items.forEach(addRow)}
+function addRow(it={n:"",q:"",c:C(0)}){const d=document.createElement("div");d.className="irw";d.innerHTML=`<input style="width:90px" placeholder="1 lb" value="${esc(it.q)}"><input placeholder="Item" value="${esc(it.n)}"><select>${CATS.map(c=>`<option ${c===it.c?"selected":""}>${c}</option>`).join("")}</select><button class="x" onclick="this.parentNode.remove()">✕</button>`;$("rows").appendChild(d)}
+function saveMeal(){const n=$("en").value.trim();if(!n)return alert("Give your meal a name!");const items=[...$("rows").children].map(r=>{const f=r.querySelectorAll("input,select");return{q:f[0].value.trim(),n:f[1].value.trim(),c:f[2].value}}).filter(x=>x.n);
+const m={name:n,emoji:$("em").value||"🍽️",items},e=window._ed;if(e.i!=null){S.meals[e.i]=m;S.plan=S.plan.map(p=>p===e.old?n:p)}else S.meals.push(m);if(e.day!=null)S.plan[e.day]=n;save();close_();render();toast("Saved "+n+"!")}
+function openM(h){$("sheet").innerHTML=h;$("m").classList.add("show")}function close_(){$("m").classList.remove("show")}
+$("m").onclick=e=>{if(e.target.id==="m")close_()};
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;d.style.cssText="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;padding:12px 18px;border-radius:999px;z-index:99;font-weight:700";document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function render(){renderDays();renderShop();renderLib()}render();
+if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{});
+(function(){const sa=navigator.standalone||matchMedia("(display-mode: standalone)").matches;const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(sa||localStorage.getItem("dqInstallHide"))return;const b=document.createElement("div");b.className="install";
+b.innerHTML=ios?`<span>📲</span><div><b>Install Dinner Quest</b><small>Tap the Share button <svg width="14" height="16" viewBox="0 0 14 16" style="vertical-align:-2px"><path d="M7 1v9M3.5 4.5 7 1l3.5 3.5M2 7v8h10V7" fill="none" stroke="currentColor" stroke-width="1.6"/></svg> below, then "Add to Home Screen"</small></div><button aria-label="Close">✕</button>`
+:`<span>📲</span><div><b>Install Dinner Quest</b><small>Open this page in Safari on iPhone/iPad, tap Share, then "Add to Home Screen"</small></div><button aria-label="Close">✕</button>`;
+b.querySelector("button").onclick=()=>{localStorage.setItem("dqInstallHide","1");b.remove()};document.body.appendChild(b)})();
+if(FIRST)openM(`<div class="welcome"><div class="e">🍽️</div><h2>Welcome to Dinner Quest</h2><p class="hint">How do you want to plan your two weeks? You can change it any time.</p>
+<button class="lochoice" onclick="planMyself()"><span>✍️</span><div><b>Plan it myself</b><small>Start blank and pick each dinner on the calendar</small></div></button>
+<button class="lochoice" onclick="loadStarter()"><span>⭐</span><div><b>Use the starter plan</b><small>10 family favorites + 4 leftover nights, ready to go</small></div></button></div>`);
+</script></body></html>
